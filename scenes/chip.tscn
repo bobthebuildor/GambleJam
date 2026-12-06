@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dqr51rhsqnoff"]
+
+[ext_resource type="Texture2D" uid="uid://byg6kcfk4keic" path="res://assets/chip.png" id="1_qd6vh"]
+[ext_resource type="Script" uid="uid://bbab3gq7bxbqq" path="res://scripts/chip.gd" id="1_su0yu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qd6vh"]
+radius = 12.0415945
+
+[node name="Chip" type="Node2D" unique_id=1509790647]
+script = ExtResource("1_su0yu")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=889119526]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_qd6vh")
+
+[node name="Area" type="Area2D" parent="." unique_id=1674805985]
+
+[node name="Collision" type="CollisionShape2D" parent="Area" unique_id=401893739]
+shape = SubResource("CircleShape2D_qd6vh")
+
+[connection signal="area_entered" from="Area" to="." method="_on_area_entered"]

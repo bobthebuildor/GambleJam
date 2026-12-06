@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cp8kvv6o7gilv"]
+
+[ext_resource type="PackedScene" uid="uid://dx8w3hnoe11d8" path="res://_archive/scenes/player.tscn" id="1_s3esy"]
+[ext_resource type="Texture2D" uid="uid://wl0ywpdkwjq5" path="res://icon.svg" id="2_72e8q"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_72e8q"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_s3esy"]
+normal = Vector2(0, 1)
+
+[node name="MainGame" type="Node2D" unique_id=1538106320]
+
+[node name="Player" parent="." unique_id=2089842332 instance=ExtResource("1_s3esy")]
+position = Vector2(173, 181)
+
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=2134056548]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Bounds" unique_id=854725994]
+shape = SubResource("WorldBoundaryShape2D_72e8q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds" unique_id=194657645]
+shape = SubResource("WorldBoundaryShape2D_s3esy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=869081746]
+position = Vector2(323, 278)
+texture = ExtResource("2_72e8q")

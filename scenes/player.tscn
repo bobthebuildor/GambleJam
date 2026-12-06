@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dx8w3hnoe11d8"]
+
+[ext_resource type="Texture2D" uid="uid://t8duupql4wo2" path="res://assets/guy.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://ckkt8110lxqpi" path="res://scenes/player.gd" id="1_g2els"]
+[ext_resource type="PackedScene" uid="uid://dqr51rhsqnoff" path="res://scenes/chip.tscn" id="2_qhqgy"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
+radius = 30.0
+height = 100.0
+
+[node name="Player" type="CharacterBody2D" unique_id=2089842332]
+script = ExtResource("1_g2els")
+chip_scene = ExtResource("2_qhqgy")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=700756077]
+position = Vector2(2.0000002, 2.9999995)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_3vyb7")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=2146418968]
+shape = SubResource("CapsuleShape2D_g4v7s")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1551629301]
+zoom = Vector2(1.2, 1.2)
+process_callback = 0
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+editor_draw_limits = true
