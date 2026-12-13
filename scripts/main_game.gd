@@ -11,7 +11,6 @@ extends Node2D
 @onready var target_amount_node: RichTextLabel = $CanvasLayer/Margin/TargetAmountVBox/TargetAmount
 @onready var stage_node: RichTextLabel = $CanvasLayer/Margin/StageVBox/Stage
 @onready var game_over_box: PanelContainer = $CanvasLayer/GameOverBox
-@onready var restart_button: Button = $CanvasLayer/GameOverBox/Margin/Restart
 
 const default_time_left = 15.0
 
@@ -21,6 +20,7 @@ var is_game_over: bool = false
 var positions: Array[Vector2] = []
 var total_knob_value: int
 var target: int
+var last_click_ms: int = 0
 
 func _ready() -> void:
 	init_new_stage(current_stage)
@@ -38,6 +38,7 @@ func _process(delta: float) -> void:
 	if time_left <= 0.0:
 		time_left = 0.0
 		is_game_over = true
+		$LossAudio.play(0.0)
 		timer_node.text = "[color=red]0.0[/color]"
 		game_over_box.visible = true
 		game_over_box.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -82,10 +83,15 @@ func spawn_knobs(knobs: int):
 	total_knob_value = 0
 	for knob in $Knobs.get_children(): total_knob_value += knob.multiplier
 
-func change_total_value(diff: int):
+func change_total_value(diff: int, knob_val):
 	total_knob_value += diff
 	current_amount_node.text = str(total_knob_value)
-	$Audio.play(0.0)
+	
+	var now := Time.get_ticks_msec()
+	if now - last_click_ms > 45:
+		last_click_ms = now
+		$KnobAudio.pitch_scale = remap(knob_val, 1, 11, 0.75, 1.45)
+		$KnobAudio.play(0.0)
 	
 	if total_knob_value == target:
 		current_amount_node.text = "[color=green]" + str(total_knob_value) + "[/color]"
@@ -98,6 +104,7 @@ func change_total_value(diff: int):
 		time_left += plus_time_on_win
 		init_new_stage(current_stage)
 		current_amount_node.text = str(total_knob_value)
+		$WinAudio.play(0.0)
 
 func init_new_stage(stage: int):
 	stage_node.text = str(stage)
@@ -120,7 +127,9 @@ func init_new_stage(stage: int):
 	target_amount_node.text = str(target)
 
 
-func _on_restart_pressed() -> void: restart()
+func _on_restart_pressed() -> void:
+	GameManager.get_child(0).play(0.0)
+	restart()
 
 func restart():
 	current_stage = 1
@@ -130,3 +139,8 @@ func restart():
 	current_amount_node.text = str(total_knob_value)
 	game_over_box.visible = false
 	game_over_box.mouse_filter = Control.MOUSE_FILTER_PASS
+
+
+func _on_main_menu_pressed() -> void:
+	GameManager.get_child(0).play(0.0)
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")

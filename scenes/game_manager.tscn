@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://ccutjde1tbbqp"]
 
 [ext_resource type="Script" uid="uid://v1a50jakt0e8" path="res://scripts/game_manager.gd" id="1_hwd4i"]
+[ext_resource type="AudioStream" uid="uid://lnbm55jks2d0" path="res://assets/click.wav" id="2_glms7"]
 
 [node name="GameManager" type="Node2D" unique_id=89129048]
 script = ExtResource("1_hwd4i")
+
+[node name="ClickAudio" type="AudioStreamPlayer" parent="." unique_id=307581122]
+stream = ExtResource("2_glms7")
+max_polyphony = 50

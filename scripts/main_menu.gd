@@ -5,6 +5,7 @@ extends Control
 @onready var credits_button = $ButtonContainer/Credits
 
 func _on_play_button_pressed():
+	GameManager.get_child(0).play(0.0)
 	if ResourceLoader.exists("res://scenes/main_game.tscn"):
 		get_tree().change_scene_to_file("res://scenes/main_game.tscn")
 	else: print("doesnt exist")

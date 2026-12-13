@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://d3sw020mnj5gr" path="res://scripts/main_game.gd" id="1_72e8q"]
 [ext_resource type="PackedScene" uid="uid://cm8qi5p5fyqb2" path="res://scenes/knob.tscn" id="1_s3esy"]
 [ext_resource type="AudioStream" uid="uid://lnbm55jks2d0" path="res://assets/click.wav" id="3_d2op2"]
+[ext_resource type="AudioStream" uid="uid://dqwcr1j3mpwix" path="res://assets/win.wav" id="4_0rdsr"]
+[ext_resource type="AudioStream" uid="uid://b17nxg3e22mob" path="res://assets/loss.wav" id="5_ipu61"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6a2i3"]
 bg_color = Color(0.11764706, 0.11372549, 0.12941177, 1)
@@ -200,24 +202,48 @@ vertical_alignment = 1
 
 [node name="Margin" type="MarginContainer" parent="CanvasLayer/GameOverBox" unique_id=1998023441]
 layout_mode = 2
-theme_override_constants/margin_bottom = 120
+size_flags_vertical = 8
+theme_override_constants/margin_bottom = 50
 
-[node name="Restart" type="Button" parent="CanvasLayer/GameOverBox/Margin" unique_id=286344813]
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/GameOverBox/Margin" unique_id=967063052]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Restart" type="Button" parent="CanvasLayer/GameOverBox/Margin/VBox" unique_id=286344813]
 custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 offset_transform_position = Vector2(0, -100)
-theme_override_font_sizes/font_size = 72
+theme_override_font_sizes/font_size = 65
 theme_override_styles/normal = SubResource("StyleBoxFlat_72e8q")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_0rdsr")
 theme_override_styles/hover = SubResource("StyleBoxFlat_d2op2")
 text = "Restart"
 
+[node name="MainMenu" type="Button" parent="CanvasLayer/GameOverBox/Margin/VBox" unique_id=197361446]
+custom_minimum_size = Vector2(420, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_position = Vector2(0, -100)
+theme_override_font_sizes/font_size = 65
+theme_override_styles/normal = SubResource("StyleBoxFlat_72e8q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0rdsr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_d2op2")
+text = "Main Menu"
+
 [node name="Knobs" type="Node2D" parent="." unique_id=435597598]
 
-[node name="Audio" type="AudioStreamPlayer" parent="." unique_id=1684700633]
+[node name="KnobAudio" type="AudioStreamPlayer" parent="." unique_id=1684700633]
 stream = ExtResource("3_d2op2")
 max_polyphony = 50
 
-[connection signal="pressed" from="CanvasLayer/GameOverBox/Margin/Restart" to="." method="_on_restart_pressed"]
+[node name="WinAudio" type="AudioStreamPlayer" parent="." unique_id=1777885101]
+stream = ExtResource("4_0rdsr")
+
+[node name="LossAudio" type="AudioStreamPlayer" parent="." unique_id=1412503078]
+stream = ExtResource("5_ipu61")
+
+[connection signal="pressed" from="CanvasLayer/GameOverBox/Margin/VBox/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="CanvasLayer/GameOverBox/Margin/VBox/MainMenu" to="." method="_on_main_menu_pressed"]

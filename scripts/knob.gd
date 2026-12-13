@@ -50,7 +50,7 @@ func calculate_value():
 	$NumberDisplay.text = str(current_value)
 	if (current_value - old_value) == 0:
 		return step_index
-	get_parent().get_parent().change_total_value(current_value - old_value)
+	get_parent().get_parent().change_total_value(current_value - old_value, current_value)
 	return step_index
 
 func assign_multiplier():

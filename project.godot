@@ -36,6 +36,12 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
 Enemy=""
 
+[importer_defaults]
+
+wav={
+&"compress/mode": 0
+}
+
 [input]
 
 interact={
