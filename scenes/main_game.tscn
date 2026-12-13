@@ -9,20 +9,48 @@ knob_scene = ExtResource("1_s3esy")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=416734433]
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=194262302]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -206.0
-offset_top = -70.0
-offset_right = 206.0
-offset_bottom = 70.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="KnobAmount" type="RichTextLabel" parent="CanvasLayer" unique_id=1256432755]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -412.0
+offset_top = -140.0
+grow_horizontal = 0
+grow_vertical = 0
 theme_override_font_sizes/normal_font_size = 110
-text = "176"
+text = "12"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CurrentAmount" type="RichTextLabel" parent="CanvasLayer" unique_id=2039838253]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -140.0
+offset_right = 412.0
+grow_vertical = 0
+theme_override_font_sizes/normal_font_size = 110
+text = "18"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WantedAmount" type="RichTextLabel" parent="CanvasLayer" unique_id=194262302]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -206.0
+offset_top = -140.0
+offset_right = 206.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/normal_font_size = 110
+text = "65"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1

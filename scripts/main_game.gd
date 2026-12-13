@@ -5,12 +5,18 @@ extends Node2D
 @export var min_spacing: float = 200.0
 @export var center_radius: float = 220.0
 
+@onready var current_amount_node: RichTextLabel = $CanvasLayer/CurrentAmount
+@onready var knob_amount_node: RichTextLabel = $CanvasLayer/KnobAmount
+@onready var wanted_amount_node: RichTextLabel = $CanvasLayer/WantedAmount
+
 var positions: Array[Vector2] = []
+var total_knob_value: int
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	spawn_knobs(amount_of_knobs)
-
+	current_amount_node.text = str(total_knob_value)
+ 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F5:
 		spawn_knobs(amount_of_knobs)
@@ -46,3 +52,9 @@ func spawn_knobs(knobs: int):
 			knob.scale = Vector2(0.25, 0.25)
 			knob.position = knob_position
 			$Knobs.add_child(knob)
+	
+	total_knob_value = knobs
+
+func change_total_value(diff: int):
+	total_knob_value += diff
+	current_amount_node.text = str(total_knob_value)

@@ -37,6 +37,8 @@ func _input(event: InputEvent) -> void:
 
 func calculate_value():
 	var step_index := roundi($Sprite.rotation_degrees / STEP_ANGLE)
+	var old_value = current_value
 	current_value = step_index + 1
 	$NumberDisplay.text = str(current_value)
+	get_parent().get_parent().change_total_value(current_value - old_value)
 	return step_index
