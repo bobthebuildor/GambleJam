@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://t8duupql4wo2"
-path="res://.godot/imported/guy.png-135000b4dd2d3dc96c196a7a65a542b6.ctex"
+uid="uid://c4my1bilh7k1q"
+path="res://.godot/imported/spedometer.png-ab38082a1e212ab7a12b54dbed5c229d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/guy.png"
-dest_files=["res://.godot/imported/guy.png-135000b4dd2d3dc96c196a7a65a542b6.ctex"]
+source_file="res://assets/spedometer.png"
+dest_files=["res://.godot/imported/spedometer.png-ab38082a1e212ab7a12b54dbed5c229d.ctex"]
 
 [params]
 

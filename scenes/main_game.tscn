@@ -1,27 +1,30 @@
-[gd_scene format=3 uid="uid://cp8kvv6o7gilv"]
+[gd_scene format=3 uid="uid://c6ouf1njt1ix8"]
 
-[ext_resource type="PackedScene" uid="uid://dx8w3hnoe11d8" path="res://scenes/player.tscn" id="1_s3esy"]
-[ext_resource type="Texture2D" uid="uid://wl0ywpdkwjq5" path="res://icon.svg" id="2_72e8q"]
+[ext_resource type="Script" uid="uid://d3sw020mnj5gr" path="res://scripts/main_game.gd" id="1_72e8q"]
+[ext_resource type="PackedScene" uid="uid://cm8qi5p5fyqb2" path="res://scenes/knob.tscn" id="1_s3esy"]
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_72e8q"]
-normal = Vector2(1, 0)
+[node name="MainGame" type="Node2D" unique_id=7997841]
+script = ExtResource("1_72e8q")
+knob_scene = ExtResource("1_s3esy")
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_s3esy"]
-normal = Vector2(0, 1)
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=416734433]
 
-[node name="MainGame" type="Node2D" unique_id=1538106320]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=194262302]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -206.0
+offset_top = -70.0
+offset_right = 206.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 110
+text = "176"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Player" parent="." unique_id=2089842332 instance=ExtResource("1_s3esy")]
-position = Vector2(173, 181)
-
-[node name="Bounds" type="StaticBody2D" parent="." unique_id=2134056548]
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Bounds" unique_id=854725994]
-shape = SubResource("WorldBoundaryShape2D_72e8q")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds" unique_id=194657645]
-shape = SubResource("WorldBoundaryShape2D_s3esy")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=869081746]
-position = Vector2(323, 278)
-texture = ExtResource("2_72e8q")
+[node name="Knobs" type="Node2D" parent="." unique_id=435597598]

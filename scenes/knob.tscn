@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cm8qi5p5fyqb2"]
+
+[ext_resource type="Script" uid="uid://dub3nk4yg0g5h" path="res://scripts/knob.gd" id="1_6a2i3"]
+[ext_resource type="Texture2D" uid="uid://c3t0a2657825h" path="res://assets/knob.png" id="1_j686r"]
+[ext_resource type="Texture2D" uid="uid://c4my1bilh7k1q" path="res://assets/spedometer.png" id="2_6f5qt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 343.45596
+
+[node name="Knob" type="Node2D" unique_id=571301522]
+script = ExtResource("1_6a2i3")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=766437150]
+texture = ExtResource("1_j686r")
+
+[node name="Area" type="Area2D" parent="." unique_id=587329841]
+
+[node name="Collision" type="CollisionShape2D" parent="Area" unique_id=1287250812]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Spedometer" type="Sprite2D" parent="." unique_id=576158569]
+position = Vector2(10, 21)
+texture = ExtResource("2_6f5qt")
