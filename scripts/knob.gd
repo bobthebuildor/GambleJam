@@ -7,13 +7,20 @@ const STEP_ANGLE:= MAX_ANGLE / STEPS
 var is_dragging := false
 var last_mouse_angle := 0.0
 var current_value := 1
+var multiplier := 1
+var secret: int
+
+@onready var multiplier_display: RichTextLabel = $MultiplierDisplay
 
 func _ready() -> void:
+	assign_multiplier()
 	$Area.input_event.connect(_on_area_input_event)
 	$NumberDisplay.text = str(current_value)
+	
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if is_dragging:
+		if get_tree().current_scene.is_game_over: return
 		var current_mouse_angle := global_position.angle_to_point(get_global_mouse_position())
 		var delta_angle := angle_difference(last_mouse_angle, current_mouse_angle)
 		$Sprite.rotation += delta_angle
@@ -23,6 +30,7 @@ func _process(delta: float) -> void:
 		calculate_value()
 
 func _on_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if get_tree().current_scene.is_game_over: is_dragging = false
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		is_dragging = true
 		last_mouse_angle = global_position.angle_to_point(get_global_mouse_position())
@@ -38,7 +46,33 @@ func _input(event: InputEvent) -> void:
 func calculate_value():
 	var step_index := roundi($Sprite.rotation_degrees / STEP_ANGLE)
 	var old_value = current_value
-	current_value = step_index + 1
+	current_value = (step_index + 1) * multiplier
 	$NumberDisplay.text = str(current_value)
+	if (current_value - old_value) == 0:
+		return step_index
 	get_parent().get_parent().change_total_value(current_value - old_value)
 	return step_index
+
+func assign_multiplier():
+	var roll = randi_range(0, 100)
+	
+	if roll <= 50: multiplier = 1
+	elif roll <= 80: multiplier = 2
+	elif roll <= 95: multiplier = 3
+	else: multiplier = -1
+	
+	secret = randi_range(1, 11) * multiplier
+	current_value = multiplier
+	
+	if multiplier < 0: multiplier_display.text = "[color=red]x" + str(multiplier) + "[/color]"
+	elif multiplier == 1: multiplier_display.text = "[color=white]x" + str(multiplier) + "[/color]"
+	elif multiplier > 1: multiplier_display.text = "[color=green]x" + str(multiplier) + "[/color]"
+
+func set_multiplier(val: int):
+	current_value = multiplier
+	multiplier = val
+	secret = randi_range(1, 11) * multiplier
+	
+	if multiplier < 0: multiplier_display.text = "[color=red]x" + str(multiplier) + "[/color]"
+	elif multiplier == 1: multiplier_display.text = "[color=white]x" + str(multiplier) + "[/color]"
+	elif multiplier > 1: multiplier_display.text = "[color=green]x" + str(multiplier) + "[/color]"
