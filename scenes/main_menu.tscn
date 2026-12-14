@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cyyc2f4cxcpps" path="res://scripts/main_menu.gd" id="1_ekxnf"]
 [ext_resource type="Texture2D" uid="uid://do5rx2dxu5t5g" path="res://assets/logo.png" id="2_ekxnf"]
+[ext_resource type="Texture2D" uid="uid://bvbpvs8afh3e" path="res://assets/knob_small.png" id="3_bqqt6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_72e8q"]
 bg_color = Color(0.11764706, 0.11372549, 0.12941177, 1)
@@ -132,6 +133,63 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbmy8"]
+bg_color = Color(0.11764706, 0.11372549, 0.12941177, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.3019608, 0.3019608, 0.3019608, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jk1qb"]
+bg_color = Color(0.11764706, 0.11372549, 0.12941177, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5dd4i"]
+bg_color = Color(0.020967595, 0.019842677, 0.024561752, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.3044832, 0.3044832, 0.3044832, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lgwnu"]
+bg_color = Color(0.041894887, 0.039685354, 0.048497606, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.42485252, 0.42485252, 0.42485252, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_ekxnf"]
+color = Color(1, 1, 1, 1)
+thickness = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_flqon"]
+bg_color = Color(1, 0.8117647, 0.5803922, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rcqid"]
+bg_color = Color(1, 0.8117647, 0.5803922, 1)
+
 [node name="MainMenu" type="Control" unique_id=172680465]
 layout_mode = 3
 anchors_preset = 15
@@ -171,7 +229,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_d2op2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
 theme_override_styles/hover = SubResource("StyleBoxFlat_rtw2f")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_6a2i3")
-disabled = true
 text = "Settings"
 
 [node name="Credits" type="Button" parent="ButtonContainer" unique_id=2021052116]
@@ -183,7 +240,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_0rdsr")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_bqqt6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_oa1go")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_b63jm")
-disabled = true
 text = "Credits"
 
 [node name="Logo" type="TextureRect" parent="." unique_id=1653820673]
@@ -199,6 +255,152 @@ grow_horizontal = 0
 grow_vertical = 2
 texture = ExtResource("2_ekxnf")
 
+[node name="CreditsPopup" type="PanelContainer" parent="." unique_id=696199835]
+visible = false
+custom_minimum_size = Vector2(1000, 800)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tbmy8")
+
+[node name="CreditsLabel" type="RichTextLabel" parent="CreditsPopup" unique_id=1529661873]
+custom_minimum_size = Vector2(500, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "Credits"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Margin" type="MarginContainer" parent="CreditsPopup" unique_id=1264084742]
+layout_mode = 2
+theme_override_constants/margin_left = 55
+theme_override_constants/margin_top = 143
+theme_override_constants/margin_right = 55
+theme_override_constants/margin_bottom = 70
+
+[node name="VBox" type="VBoxContainer" parent="CreditsPopup/Margin" unique_id=1287892695]
+layout_mode = 2
+
+[node name="KnobSpriteLabel" type="RichTextLabel" parent="CreditsPopup/Margin/VBox" unique_id=696424350]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 45
+bbcode_enabled = true
+text = "Knob sprite taken from [url=https://www.youtube.com/watch?v=iG9doYjEZD0]YouTube[/url]!"
+fit_content = true
+scroll_active = false
+
+[node name="MainMenu" type="Button" parent="CreditsPopup/Margin" unique_id=1805493523]
+custom_minimum_size = Vector2(260, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_position = Vector2(0, -100)
+theme_override_font_sizes/font_size = 65
+theme_override_styles/normal = SubResource("StyleBoxFlat_jk1qb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5dd4i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lgwnu")
+text = "Close"
+
+[node name="SettingsPopup" type="PanelContainer" parent="." unique_id=154620931]
+visible = false
+custom_minimum_size = Vector2(1000, 800)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tbmy8")
+
+[node name="SettingsLabel" type="RichTextLabel" parent="SettingsPopup" unique_id=1665735857]
+custom_minimum_size = Vector2(500, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Margin" type="MarginContainer" parent="SettingsPopup" unique_id=1039404039]
+layout_mode = 2
+theme_override_constants/margin_left = 55
+theme_override_constants/margin_top = 143
+theme_override_constants/margin_right = 55
+theme_override_constants/margin_bottom = 70
+
+[node name="VBox" type="VBoxContainer" parent="SettingsPopup/Margin" unique_id=1276918283]
+layout_mode = 2
+
+[node name="VolumeHBox" type="HBoxContainer" parent="SettingsPopup/Margin/VBox" unique_id=1441180018]
+layout_mode = 2
+
+[node name="VolumeLabel" type="RichTextLabel" parent="SettingsPopup/Margin/VBox/VolumeHBox" unique_id=1863993333]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 45
+bbcode_enabled = true
+text = "Volume:"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Margin" type="MarginContainer" parent="SettingsPopup/Margin/VBox/VolumeHBox" unique_id=1056321122]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HSlider" type="HSlider" parent="SettingsPopup/Margin/VBox/VolumeHBox/Margin" unique_id=633641369]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 4
+theme_override_icons/grabber = ExtResource("3_bqqt6")
+theme_override_icons/grabber_highlight = ExtResource("3_bqqt6")
+theme_override_styles/slider = SubResource("StyleBoxLine_ekxnf")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_flqon")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_rcqid")
+max_value = 1.0
+step = 0.01
+
+[node name="MainMenu" type="Button" parent="SettingsPopup/Margin" unique_id=561200980]
+custom_minimum_size = Vector2(260, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_position = Vector2(0, -100)
+theme_override_font_sizes/font_size = 65
+theme_override_styles/normal = SubResource("StyleBoxFlat_jk1qb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5dd4i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lgwnu")
+text = "Close"
+
 [connection signal="pressed" from="ButtonContainer/Play" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="ButtonContainer/Settings" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="ButtonContainer/Credits" to="." method="_on_credits_button_pressed"]
+[connection signal="meta_clicked" from="CreditsPopup/Margin/VBox/KnobSpriteLabel" to="." method="_on_youtube_meta_clicked"]
+[connection signal="pressed" from="CreditsPopup/Margin/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="meta_clicked" from="SettingsPopup/Margin/VBox/VolumeHBox/VolumeLabel" to="." method="_on_youtube_meta_clicked"]
+[connection signal="pressed" from="SettingsPopup/Margin/MainMenu" to="." method="_on_settings_mm_pressed"]

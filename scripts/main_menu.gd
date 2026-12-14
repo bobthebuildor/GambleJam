@@ -11,11 +11,16 @@ func _on_play_button_pressed():
 	else: print("doesnt exist")
 
 func _on_settings_button_pressed():
-	if ResourceLoader.exists("res://scenes/settings.tscn"):
-		get_tree().change_scene_to_file("res://scenes/settings.tscn")
-	else: print("doesnt exist")
+	$SettingsPopup.visible = true
 
 func _on_credits_button_pressed():
-	if ResourceLoader.exists("res://scenes/credits.tscn"):
-		get_tree().change_scene_to_file("res://scenes/credits.tscn")
-	else: print("doesnt exist")
+	$CreditsPopup.visible = true
+
+func _on_youtube_meta_clicked(meta: Variant) -> void:
+	OS.shell_open(str(meta))
+
+func _on_main_menu_pressed() -> void:
+	$CreditsPopup.visible = false
+
+func _on_settings_mm_pressed() -> void:
+	$SettingsPopup.visible = false
