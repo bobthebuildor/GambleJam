@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d3sw020mnj5gr" path="res://scripts/main_game.gd" id="1_72e8q"]
 [ext_resource type="PackedScene" uid="uid://cm8qi5p5fyqb2" path="res://scenes/knob.tscn" id="1_s3esy"]
 [ext_resource type="AudioStream" uid="uid://lnbm55jks2d0" path="res://assets/click.wav" id="3_d2op2"]
+[ext_resource type="Shader" uid="uid://cl8645wsmlo6m" path="res://shaders/main_game.gdshader" id="3_ygxny"]
 [ext_resource type="AudioStream" uid="uid://dqwcr1j3mpwix" path="res://assets/win.wav" id="4_0rdsr"]
 [ext_resource type="AudioStream" uid="uid://b17nxg3e22mob" path="res://assets/loss.wav" id="5_ipu61"]
 
@@ -53,6 +54,10 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ygxny"]
+shader = ExtResource("3_ygxny")
+shader_parameter/blur_amount = 2.0
+
 [node name="MainGame" type="Node2D" unique_id=7997841]
 script = ExtResource("1_72e8q")
 knob_scene = ExtResource("1_s3esy")
@@ -60,6 +65,7 @@ knob_scene = ExtResource("1_s3esy")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=416734433]
 
 [node name="Timer" type="RichTextLabel" parent="CanvasLayer" unique_id=1100244746]
+visible = false
 custom_minimum_size = Vector2(500, 200)
 anchors_preset = 13
 anchor_left = 0.5
@@ -232,6 +238,32 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_72e8q")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_0rdsr")
 theme_override_styles/hover = SubResource("StyleBoxFlat_d2op2")
 text = "Main Menu"
+
+[node name="Blur" type="ColorRect" parent="CanvasLayer" unique_id=399051275]
+material = SubResource("ShaderMaterial_ygxny")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Instructions" type="RichTextLabel" parent="CanvasLayer" unique_id=1802527407]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "Hold LMB or use your scroll wheel to turn the knob.
+Your goal is to make the [b]Current[/b] value equal
+the [b]Target[/b] value before the timer runs out.
+
+Click to continue :)"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Knobs" type="Node2D" parent="." unique_id=435597598]
 

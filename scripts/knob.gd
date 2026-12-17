@@ -35,6 +35,20 @@ func _on_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -
 		is_dragging = true
 		last_mouse_angle = global_position.angle_to_point(get_global_mouse_position())
 		get_viewport().set_input_as_handled()
+	
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
+		$Sprite.rotation_degrees += STEP_ANGLE
+		$Sprite.rotation_degrees = clampf($Sprite.rotation_degrees, 0.0, 270.0)
+		calculate_value()
+		last_mouse_angle = global_position.angle_to_point(get_global_mouse_position())
+		get_viewport().set_input_as_handled()
+	
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
+		$Sprite.rotation_degrees -= STEP_ANGLE
+		$Sprite.rotation_degrees = clampf($Sprite.rotation_degrees, 0.0, 270.0)
+		calculate_value()
+		last_mouse_angle = global_position.angle_to_point(get_global_mouse_position())
+		get_viewport().set_input_as_handled()
 
 func _input(event: InputEvent) -> void:
 	if is_dragging && event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_LEFT && not event.pressed:

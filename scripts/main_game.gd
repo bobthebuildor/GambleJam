@@ -21,15 +21,22 @@ var positions: Array[Vector2] = []
 var total_knob_value: int
 var target: int
 var last_click_ms: int = 0
-
-func _ready() -> void:
-	init_new_stage(current_stage)
-	current_amount_node.text = str(total_knob_value)
+var game_started: bool = false
  
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_F5: spawn_knobs(knob_amount)
 		elif event.keycode == KEY_R: restart()
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed and !game_started:
+		game_started = true
+		$CanvasLayer/Instructions.visible = false
+		$CanvasLayer/Blur.visible = false
+		timer_node.visible = true
+		
+		init_new_stage(current_stage)
+		current_amount_node.text = str(total_knob_value)
 
 func _process(delta: float) -> void:
 	if is_game_over: return
