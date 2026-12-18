@@ -54,6 +54,60 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_wi4c7"]
+color = Color(0.8, 0.8, 0.8, 1)
+grow_begin = -10.0
+grow_end = 0.0
+thickness = 7
+vertical = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5cypo"]
+bg_color = Color(0.11764706, 0.11372549, 0.12941177, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o6v7o"]
+bg_color = Color(0.020967595, 0.019842677, 0.024561752, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.3044832, 0.3044832, 0.3044832, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wjob3"]
+bg_color = Color(0.041894887, 0.039685354, 0.048497606, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.42485252, 0.42485252, 0.42485252, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8xp80"]
+bg_color = Color(0.020967595, 0.019842677, 0.024561752, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.3044832, 0.3044832, 0.3044832, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ygxny"]
 shader = ExtResource("3_ygxny")
 shader_parameter/blur_amount = 2.0
@@ -62,9 +116,10 @@ shader_parameter/blur_amount = 2.0
 script = ExtResource("1_72e8q")
 knob_scene = ExtResource("1_s3esy")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=416734433]
+[node name="HUDLayer" type="CanvasLayer" parent="." unique_id=608195165]
+layer = 0
 
-[node name="Timer" type="RichTextLabel" parent="CanvasLayer" unique_id=1100244746]
+[node name="Timer" type="RichTextLabel" parent="HUDLayer" unique_id=1100244746]
 visible = false
 custom_minimum_size = Vector2(500, 200)
 anchors_preset = 13
@@ -85,22 +140,22 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Margin" type="MarginContainer" parent="CanvasLayer" unique_id=699924574]
+[node name="Margin" type="MarginContainer" parent="HUDLayer" unique_id=699924574]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -215.0
+offset_top = -250.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/margin_bottom = 35
 
-[node name="CurrentAmountVBox" type="VBoxContainer" parent="CanvasLayer/Margin" unique_id=1390424331]
+[node name="CurrentAmountVBox" type="VBoxContainer" parent="HUDLayer/Margin" unique_id=1390424331]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_constants/separation = -10
 
-[node name="CurrentAmountLabel" type="RichTextLabel" parent="CanvasLayer/Margin/CurrentAmountVBox" unique_id=1965841164]
+[node name="CurrentAmountLabel" type="RichTextLabel" parent="HUDLayer/Margin/CurrentAmountVBox" unique_id=1965841164]
 custom_minimum_size = Vector2(400, 75)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 50
@@ -109,7 +164,7 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="CurrentAmount" type="RichTextLabel" parent="CanvasLayer/Margin/CurrentAmountVBox" unique_id=2039838253]
+[node name="CurrentAmount" type="RichTextLabel" parent="HUDLayer/Margin/CurrentAmountVBox" unique_id=2039838253]
 custom_minimum_size = Vector2(400, 150)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 110
@@ -119,12 +174,12 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TargetAmountVBox" type="VBoxContainer" parent="CanvasLayer/Margin" unique_id=1296713]
+[node name="TargetAmountVBox" type="VBoxContainer" parent="HUDLayer/Margin" unique_id=1296713]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = -10
 
-[node name="TargetAmountLabel" type="RichTextLabel" parent="CanvasLayer/Margin/TargetAmountVBox" unique_id=1149018477]
+[node name="TargetAmountLabel" type="RichTextLabel" parent="HUDLayer/Margin/TargetAmountVBox" unique_id=1149018477]
 custom_minimum_size = Vector2(400, 75)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 50
@@ -133,7 +188,7 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="TargetAmount" type="RichTextLabel" parent="CanvasLayer/Margin/TargetAmountVBox" unique_id=194262302]
+[node name="TargetAmount" type="RichTextLabel" parent="HUDLayer/Margin/TargetAmountVBox" unique_id=194262302]
 custom_minimum_size = Vector2(400, 150)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 110
@@ -143,12 +198,12 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="StageVBox" type="VBoxContainer" parent="CanvasLayer/Margin" unique_id=1988711849]
+[node name="StageVBox" type="VBoxContainer" parent="HUDLayer/Margin" unique_id=1988711849]
 layout_mode = 2
 size_flags_horizontal = 8
 theme_override_constants/separation = -10
 
-[node name="StageLabel" type="RichTextLabel" parent="CanvasLayer/Margin/StageVBox" unique_id=873532062]
+[node name="StageLabel" type="RichTextLabel" parent="HUDLayer/Margin/StageVBox" unique_id=873532062]
 custom_minimum_size = Vector2(400, 75)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 50
@@ -157,7 +212,7 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="Stage" type="RichTextLabel" parent="CanvasLayer/Margin/StageVBox" unique_id=1256432755]
+[node name="Stage" type="RichTextLabel" parent="HUDLayer/Margin/StageVBox" unique_id=1256432755]
 custom_minimum_size = Vector2(400, 150)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 110
@@ -167,6 +222,9 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=416734433]
+layer = 2
+
 [node name="GameOverBox" type="PanelContainer" parent="CanvasLayer" unique_id=904753729]
 visible = false
 custom_minimum_size = Vector2(500, 500)
@@ -175,10 +233,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -254.0
+offset_top = -250.0
+offset_right = 254.0
+offset_bottom = 250.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6a2i3")
@@ -239,13 +297,174 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_0rdsr")
 theme_override_styles/hover = SubResource("StyleBoxFlat_d2op2")
 text = "Main Menu"
 
-[node name="Blur" type="ColorRect" parent="CanvasLayer" unique_id=399051275]
-material = SubResource("ShaderMaterial_ygxny")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+[node name="PauseMenu" type="PanelContainer" parent="CanvasLayer" unique_id=1075459009]
+process_mode = 2
+visible = false
+custom_minimum_size = Vector2(900, 650)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6a2i3")
+
+[node name="GameOver" type="RichTextLabel" parent="CanvasLayer/PauseMenu" unique_id=1944493879]
+custom_minimum_size = Vector2(500, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "Paused"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoresMargin" type="MarginContainer" parent="CanvasLayer/PauseMenu" unique_id=1658854534]
+layout_mode = 2
+theme_override_constants/margin_left = 75
+theme_override_constants/margin_top = 139
+theme_override_constants/margin_right = 75
+theme_override_constants/margin_bottom = 336
+
+[node name="Scores" type="HBoxContainer" parent="CanvasLayer/PauseMenu/ScoresMargin" unique_id=812975544]
+layout_mode = 2
+alignment = 1
+
+[node name="Current" type="VBoxContainer" parent="CanvasLayer/PauseMenu/ScoresMargin/Scores" unique_id=419058193]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="CurrentScoreLabel" type="RichTextLabel" parent="CanvasLayer/PauseMenu/ScoresMargin/Scores/Current" unique_id=1751981410]
+custom_minimum_size = Vector2(325, 75)
+layout_mode = 2
+size_flags_vertical = 0
+offset_transform_position = Vector2(0, -100)
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "Current score:"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CurrentScore" type="RichTextLabel" parent="CanvasLayer/PauseMenu/ScoresMargin/Scores/Current" unique_id=1225194191]
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 2
+size_flags_vertical = 8
+offset_transform_position = Vector2(0, -100)
+theme_override_constants/line_separation = 10
+theme_override_font_sizes/normal_font_size = 85
+bbcode_enabled = true
+text = "25"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/PauseMenu/ScoresMargin/Scores" unique_id=1832720494]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_wi4c7")
+
+[node name="High" type="VBoxContainer" parent="CanvasLayer/PauseMenu/ScoresMargin/Scores" unique_id=615642122]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="CurrentScoreLabel" type="RichTextLabel" parent="CanvasLayer/PauseMenu/ScoresMargin/Scores/High" unique_id=1855794160]
+custom_minimum_size = Vector2(325, 75)
+layout_mode = 2
+size_flags_vertical = 0
+offset_transform_position = Vector2(0, -100)
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "High score:"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CurrentScore" type="RichTextLabel" parent="CanvasLayer/PauseMenu/ScoresMargin/Scores/High" unique_id=1064755273]
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 2
+size_flags_vertical = 8
+offset_transform_position = Vector2(0, -100)
+theme_override_constants/line_separation = 10
+theme_override_font_sizes/normal_font_size = 85
+bbcode_enabled = true
+text = "48"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonMargin" type="MarginContainer" parent="CanvasLayer/PauseMenu" unique_id=226980311]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_bottom = 60
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/PauseMenu/ButtonMargin" unique_id=589515927]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="HBox" type="HBoxContainer" parent="CanvasLayer/PauseMenu/ButtonMargin/VBox" unique_id=1590676701]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Resume" type="Button" parent="CanvasLayer/PauseMenu/ButtonMargin/VBox/HBox" unique_id=1845994490]
+custom_minimum_size = Vector2(375, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_position = Vector2(0, -100)
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_72e8q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0rdsr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_d2op2")
+text = "Resume"
+
+[node name="Restart" type="Button" parent="CanvasLayer/PauseMenu/ButtonMargin/VBox/HBox" unique_id=67958265]
+custom_minimum_size = Vector2(375, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_position = Vector2(0, -100)
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_72e8q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0rdsr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_d2op2")
+text = "Restart"
+
+[node name="HBox2" type="HBoxContainer" parent="CanvasLayer/PauseMenu/ButtonMargin/VBox" unique_id=2035545279]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Settings" type="Button" parent="CanvasLayer/PauseMenu/ButtonMargin/VBox/HBox2" unique_id=35544605]
+custom_minimum_size = Vector2(375, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_5cypo")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_o6v7o")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wjob3")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_8xp80")
+text = "Settings"
+
+[node name="MainMenu" type="Button" parent="CanvasLayer/PauseMenu/ButtonMargin/VBox/HBox2" unique_id=1460893607]
+custom_minimum_size = Vector2(375, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_position = Vector2(0, -100)
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_72e8q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0rdsr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_d2op2")
+text = "Main Menu"
 
 [node name="Instructions" type="RichTextLabel" parent="CanvasLayer" unique_id=1802527407]
 anchors_preset = 15
@@ -265,6 +484,18 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Blur" type="CanvasLayer" parent="." unique_id=236488162]
+process_mode = 3
+
+[node name="Blur" type="ColorRect" parent="Blur" unique_id=399051275]
+process_mode = 2
+material = SubResource("ShaderMaterial_ygxny")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="Knobs" type="Node2D" parent="." unique_id=435597598]
 
 [node name="KnobAudio" type="AudioStreamPlayer" parent="." unique_id=1684700633]
@@ -279,3 +510,7 @@ stream = ExtResource("5_ipu61")
 
 [connection signal="pressed" from="CanvasLayer/GameOverBox/Margin/VBox/Restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="CanvasLayer/GameOverBox/Margin/VBox/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="CanvasLayer/PauseMenu/ButtonMargin/VBox/HBox/Resume" to="." method="_on_p_resume_pressed"]
+[connection signal="pressed" from="CanvasLayer/PauseMenu/ButtonMargin/VBox/HBox/Restart" to="." method="_on_p_restart_pressed"]
+[connection signal="pressed" from="CanvasLayer/PauseMenu/ButtonMargin/VBox/HBox2/Settings" to="." method="_on_p_settings_pressed"]
+[connection signal="pressed" from="CanvasLayer/PauseMenu/ButtonMargin/VBox/HBox2/MainMenu" to="." method="_on_p_main_menu_pressed"]

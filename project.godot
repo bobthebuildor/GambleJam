@@ -17,8 +17,8 @@ config/icon="uid://do5rx2dxu5t5g"
 
 [autoload]
 
-Global="*uid://d2rnfwrpwowex"
 GameManager="*uid://ccutjde1tbbqp"
+Global="*uid://d2rnfwrpwowex"
 
 [display]
 
